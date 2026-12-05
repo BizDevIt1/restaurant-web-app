@@ -35,7 +35,7 @@ export default function StaffProfileClient() {
   const { user, shiftValidation } = useAuth();
   const [activeShiftData, setActiveShiftData] = useState<any>(null);
 
-  // If user has a chef role, redirect directly to the dedicated Kitchen Terminal profile
+  // Redirect chef and waiter roles to their dedicated terminal profile views
   useEffect(() => {
     if (!user) return;
     const rawRole = (user.staffRole || "").toLowerCase().trim();
@@ -46,8 +46,16 @@ export default function StaffProfileClient() {
       rawRole === "kds" ||
       user.terminalAccess === "KDS_ONLY" ||
       (user.terminalAccess as string) === "KITCHEN_ONLY";
+    const isWaiter =
+      rawRole === "waiter" ||
+      rawRole === "server" ||
+      user.terminalAccess === "WAITER_ONLY" ||
+      (user.terminalAccess as string) === "WAITER";
+
     if (isChef) {
       router.replace("/terminal/kitchen?tab=profile");
+    } else if (isWaiter) {
+      router.replace("/terminal/waiter?tab=profile");
     }
   }, [user, router]);
 

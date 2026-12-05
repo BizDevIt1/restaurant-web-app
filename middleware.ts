@@ -59,7 +59,7 @@ export async function middleware(request: NextRequest) {
   // Intercept protected route patterns
   const isAdminPath = pathname.startsWith("/admin");
   const isTerminalPath = pathname.startsWith("/terminal");
-  const isSuperAdminPath = pathname.startsWith("/super-admin");
+  const isSuperAdminPath = pathname.startsWith("/super-admin") || pathname.startsWith("/superadmin");
 
   if (!isAdminPath && !isTerminalPath && !isSuperAdminPath) {
     return NextResponse.next();

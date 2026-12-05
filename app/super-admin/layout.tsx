@@ -53,11 +53,15 @@ export default function SuperAdminLayout({
         }
 
         // Access denied for super admin
-        const redirectUrl = `/login?redirect=${encodeURIComponent(pathname || "/super-admin/dashboard")}`;
-        router.replace(redirectUrl);
+        if (isMounted) {
+          const redirectUrl = `/login?redirect=${encodeURIComponent(pathname || "/super-admin/dashboard")}`;
+          router.replace(redirectUrl);
+        }
       } catch (err) {
         console.warn("[SuperAdminLayout] Session verification error:", err);
-        router.replace("/login");
+        if (isMounted) {
+          router.replace("/login");
+        }
       } finally {
         if (isMounted) {
           setIsLoading(false);

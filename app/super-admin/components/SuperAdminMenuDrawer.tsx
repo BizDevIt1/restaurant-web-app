@@ -90,7 +90,7 @@ export default function SuperAdminMenuDrawer({
         role="dialog"
         aria-modal="true"
         aria-label="Navigation Menu"
-        className="fixed inset-x-0 bottom-0 z-[101] bg-[var(--bg-deep)] border-t border-[var(--border)] rounded-t-3xl p-5 pb-8 shadow-2xl transition-all duration-300 max-h-[85vh] overflow-y-auto custom-scrollbar animate-in slide-in-from-bottom duration-300 select-none"
+        className="fixed inset-x-0 bottom-0 z-[101] bg-[var(--bg-deep)] border-t border-[var(--border)] rounded-t-3xl p-3.5 sm:p-5 pb-8 shadow-2xl transition-all duration-300 max-h-[85vh] overflow-y-auto custom-scrollbar animate-in slide-in-from-bottom duration-300 select-none"
       >
         {/* Pull Handle Pill */}
         <div className="w-12 h-1 bg-[var(--border-hi)] rounded-full mx-auto mb-4" />
@@ -129,8 +129,8 @@ export default function SuperAdminMenuDrawer({
           </div>
         </div>
 
-        {/* 4-Column Icon Grid (Image 2) adapting dynamically to theme */}
-        <div className="grid grid-cols-4 gap-2.5 sm:gap-3 pt-4">
+        {/* 4-Column Icon Grid adapting dynamically to theme without overflowing text */}
+        <div className="grid grid-cols-4 gap-1.5 min-[360px]:gap-2 sm:gap-3 pt-4">
           {menuItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeNav === item.id;
@@ -139,7 +139,7 @@ export default function SuperAdminMenuDrawer({
                 key={item.id}
                 type="button"
                 onClick={() => handleSelectTab(item.id)}
-                className={`flex flex-col items-center justify-center gap-2 p-3 sm:p-3.5 rounded-2xl transition-all cursor-pointer relative select-none ${
+                className={`flex flex-col items-center justify-center gap-1.5 sm:gap-2 px-1 py-2 sm:px-2.5 sm:py-3.5 rounded-2xl transition-all cursor-pointer relative select-none min-h-[76px] sm:min-h-[84px] text-center overflow-hidden ${
                   isActive
                     ? "border border-[var(--gold)] bg-[var(--gold-dim)] text-[var(--gold)] font-semibold shadow-sm"
                     : "border border-transparent text-[var(--text-hi)] hover:bg-[var(--surface-hi)]"
@@ -147,7 +147,7 @@ export default function SuperAdminMenuDrawer({
               >
                 <div className="relative">
                   <Icon
-                    className={`w-6 h-6 transition-transform group-hover:scale-110 ${
+                    className={`w-5 h-5 sm:w-6 sm:h-6 transition-transform group-hover:scale-110 shrink-0 ${
                       isActive ? "text-[var(--gold)]" : "text-[var(--text-hi)]"
                     }`}
                   />
@@ -158,7 +158,7 @@ export default function SuperAdminMenuDrawer({
                   )}
                 </div>
                 <span
-                  className={`text-[11px] sm:text-xs text-center leading-tight line-clamp-2 ${
+                  className={`text-[9px] min-[360px]:text-[10px] sm:text-xs text-center leading-[1.15] tracking-tight sm:tracking-normal w-full px-0.5 max-w-full break-words line-clamp-2 ${
                     isActive ? "text-[var(--gold)] font-bold" : "text-[var(--text-lo)] font-medium"
                   }`}
                 >
@@ -172,10 +172,10 @@ export default function SuperAdminMenuDrawer({
           <button
             type="button"
             onClick={handleLogoutClick}
-            className="flex flex-col items-center justify-center gap-2 p-3 sm:p-3.5 rounded-2xl border border-[var(--red)]/40 bg-[var(--red-dim)] text-[var(--red)] hover:bg-[var(--red-dim)]/80 transition-all cursor-pointer select-none"
+            className="flex flex-col items-center justify-center gap-1.5 sm:gap-2 px-1 py-2 sm:px-2.5 sm:py-3.5 rounded-2xl border border-[var(--red)]/40 bg-[var(--red-dim)] text-[var(--red)] hover:bg-[var(--red-dim)]/80 transition-all cursor-pointer select-none min-h-[76px] sm:min-h-[84px] text-center overflow-hidden"
           >
-            <LogOut className="w-6 h-6 text-[var(--red)]" />
-            <span className="text-[11px] sm:text-xs font-bold text-center leading-tight text-[var(--red)]">
+            <LogOut className="w-5 h-5 sm:w-6 sm:h-6 text-[var(--red)] shrink-0" />
+            <span className="text-[9px] min-[360px]:text-[10px] sm:text-xs font-bold text-center leading-tight text-[var(--red)] tracking-tight sm:tracking-normal">
               Log Out
             </span>
           </button>

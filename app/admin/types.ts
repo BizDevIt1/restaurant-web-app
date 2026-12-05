@@ -53,6 +53,8 @@ export interface AuthenticatedUser {
   enableTableService?: boolean;
   enableDirectThermalPrint?: boolean;
   enableOfflineSync?: boolean;
+  status?: string;
+  initial_status?: string;
 }
 
 // Backwards compatibility aliases

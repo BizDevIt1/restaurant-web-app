@@ -333,10 +333,22 @@ function TerminalShell({ children }: { children: React.ReactNode }) {
                   rawRole === "kds" ||
                   user.terminalAccess === "KDS_ONLY" ||
                   (user.terminalAccess as string) === "KITCHEN_ONLY";
+                const isWaiter =
+                  pathname?.startsWith("/terminal/waiter") ||
+                  rawRole === "waiter" ||
+                  rawRole === "server" ||
+                  user.terminalAccess === "WAITER_ONLY" ||
+                  (user.terminalAccess as string) === "WAITER";
+
                 if (pathname?.startsWith("/terminal/kitchen") || isChef) {
                   router.push("/terminal/kitchen?tab=profile");
                   if (typeof window !== "undefined") {
                     window.dispatchEvent(new CustomEvent("kitchen-tab-change", { detail: "profile" }));
+                  }
+                } else if (isWaiter) {
+                  router.push("/terminal/waiter?tab=profile");
+                  if (typeof window !== "undefined") {
+                    window.dispatchEvent(new CustomEvent("waiter-tab-change", { detail: "profile" }));
                   }
                 } else {
                   router.push("/terminal/profile");

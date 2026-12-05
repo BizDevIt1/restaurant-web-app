@@ -113,6 +113,7 @@ import WaiterFloorQueueView from "./components/WaiterFloorQueueView";
 import WaiterReadyAlertToast, {
   WaiterReadyAlert,
 } from "./components/WaiterReadyAlertToast";
+import WaiterProfileView from "./components/WaiterProfileView";
 import StaffShiftRolloverModal from "../components/StaffShiftRolloverModal";
 import { recordStaffShiftLogout } from "@/lib/universalShiftLogging";
 import {
@@ -200,8 +201,30 @@ export default function WaiterTerminalClient() {
     showToast("Shift alert snoozed for 10 minutes.");
   };
 
-  // Views: "ordering" | "ready_pass" | "floor_queue"
+  // Views: "ordering" | "ready_pass" | "floor_queue" | "profile"
   const [currentView, setCurrentView] = useState<WaiterViewMode>("ordering");
+
+  // Synchronize profile tab from URL search parameters or custom event
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const searchParams = new URLSearchParams(window.location.search);
+      const tabParam = searchParams.get("tab") || searchParams.get("view");
+      if (tabParam === "profile") {
+        setCurrentView("profile");
+      }
+
+      const handleWaiterTabChange = (e: any) => {
+        if (e.detail === "profile") {
+          setCurrentView("profile");
+        } else if (e.detail === "ordering" || e.detail === "ready_pass" || e.detail === "floor_queue") {
+          setCurrentView(e.detail);
+        }
+      };
+
+      window.addEventListener("waiter-tab-change", handleWaiterTabChange);
+      return () => window.removeEventListener("waiter-tab-change", handleWaiterTabChange);
+    }
+  }, []);
 
   // Menu, Inventory & Recipes State
   const [menuItems, setMenuItems] = useState<MenuItem[]>(() =>
@@ -2568,6 +2591,15 @@ export default function WaiterTerminalClient() {
             nowMs={nowMs}
             searchQuery={searchQuery}
             setSearchQuery={setSearchQuery}
+          />
+        )}
+
+        {currentView === "profile" && (
+          <WaiterProfileView
+            onBackToOrdering={() => setCurrentView("ordering")}
+            activeTicketsCount={activeTicketsCount}
+            seatedTablesCount={tables.filter((t) => t.status === "seated").length}
+            totalTablesCount={tables.length}
           />
         )}
       </div>
