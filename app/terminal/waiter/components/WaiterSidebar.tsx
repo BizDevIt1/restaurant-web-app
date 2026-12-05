@@ -25,7 +25,7 @@ import { recordStaffShiftLogout } from "@/lib/universalShiftLogging";
 import ConfirmModal from "../../pos/components/ConfirmModal";
 import { useTerminalSidebar } from "../../TerminalSidebarContext";
 
-export type WaiterViewMode = "ordering" | "ready_pass" | "floor_queue";
+export type WaiterViewMode = "ordering" | "ready_pass" | "floor_queue" | "profile";
 
 interface WaiterSidebarProps {
   currentView: WaiterViewMode;
@@ -265,6 +265,48 @@ export default function WaiterSidebar({
               </div>
             )}
           </button>
+
+          {/* 4. Waiter Profile */}
+          <button
+            type="button"
+            onClick={() => onSelectView("profile")}
+            className={`w-full flex items-center h-11 rounded-xl text-xs font-semibold transition-all relative group cursor-pointer ${
+              currentView === "profile"
+                ? "bg-[var(--gold-dim)] text-[var(--gold)] font-bold border border-[var(--gold)]/40 shadow-sm"
+                : "text-[var(--text-lo)] hover:text-[var(--text-hi)] hover:bg-[var(--surface-hi)] border border-transparent"
+            }`}
+          >
+            {currentView === "profile" && (
+              <span className="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-[var(--gold)] shadow-[0_0_8px_var(--gold)]" />
+            )}
+            <div className="w-[52px] shrink-0 flex items-center justify-center">
+              <User
+                className={`w-4 h-4 shrink-0 transition-transform group-hover:scale-110 ${
+                  currentView === "profile"
+                    ? "text-[var(--gold)]"
+                    : "text-[var(--text-lo)] group-hover:text-[var(--text-hi)]"
+                }`}
+              />
+            </div>
+            <div
+              className={`flex-1 flex items-center pr-3 overflow-hidden transition-all duration-300 ease-in-out ${
+                isCollapsed
+                  ? "w-0 opacity-0 -translate-x-3 pointer-events-none"
+                  : "w-auto opacity-100 translate-x-0"
+              }`}
+            >
+              <span className="whitespace-nowrap truncate">Waiter Profile</span>
+            </div>
+
+            {isCollapsed && (
+              <div className="absolute left-[calc(100%+12px)] top-1/2 -translate-y-1/2 pointer-events-none opacity-0 group-hover:opacity-100 group-hover:translate-x-0 -translate-x-1.5 transition-all duration-200 z-[100] whitespace-nowrap">
+                <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[var(--bg-deep)] text-[var(--text-hi)] border border-[var(--border-hi)] shadow-2xl shadow-black/80 backdrop-blur-xl">
+                  <span className="font-bold text-[var(--gold)]">Waiter Profile</span>
+                </div>
+                <div className="absolute -left-1 top-1/2 -translate-y-1/2 w-2 h-2 rotate-45 bg-[var(--bg-deep)] border-l border-b border-[var(--border-hi)]" />
+              </div>
+            )}
+          </button>
         </nav>
 
         {/* Bottom Section: Staff Logout */}
@@ -334,6 +376,17 @@ export default function WaiterSidebar({
 
         <button
           type="button"
+          onClick={() => onSelectView("profile")}
+          className={`flex flex-col items-center gap-1 py-1 px-3 rounded-xl cursor-pointer relative ${
+            currentView === "profile" ? "text-[var(--gold)]" : "text-[var(--text-lo)]"
+          }`}
+        >
+          <User className="w-5 h-5" />
+          <span className="text-[10px] font-mono font-bold">Profile</span>
+        </button>
+
+        <button
+          type="button"
           onClick={() => setIsMenuDrawerOpen(true)}
           className="flex flex-col items-center gap-1 py-1 px-3 rounded-xl text-[var(--text-lo)] cursor-pointer"
         >
@@ -379,6 +432,25 @@ export default function WaiterSidebar({
                   {user?.staffRole || "WAITER"} • {user?.assignedShift || "Active Shift"}
                 </span>
               </div>
+
+              {/* Waiter Profile View Navigation in Drawer */}
+              <button
+                type="button"
+                onClick={() => {
+                  onSelectView("profile");
+                  setIsMenuDrawerOpen(false);
+                }}
+                className={`w-full flex items-center justify-between p-3 rounded-xl border text-xs font-mono font-bold transition-all ${
+                  currentView === "profile"
+                    ? "bg-[var(--gold-dim)] text-[var(--gold)] border-[var(--gold)]/40"
+                    : "bg-[var(--surface)] text-[var(--text-hi)] border-[var(--border)]"
+                }`}
+              >
+                <div className="flex items-center gap-2">
+                  <User className="w-4 h-4 text-[var(--gold)]" />
+                  <span>Waiter Profile</span>
+                </div>
+              </button>
 
               {/* Sound alert setting */}
               <button

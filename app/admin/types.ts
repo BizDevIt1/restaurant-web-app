@@ -16,6 +16,12 @@ export interface BranchData {
   rating?: number;
   isHq?: boolean;
   organizationId?: string;
+  shift_timings?: {
+    first_shift?: { start: string; end: string };
+    second_shift?: { start: string; end: string };
+    third_shift?: { start: string; end: string };
+    [key: string]: any;
+  };
 }
 
 export interface AuthenticatedUser {
@@ -47,6 +53,8 @@ export interface AuthenticatedUser {
   enableTableService?: boolean;
   enableDirectThermalPrint?: boolean;
   enableOfflineSync?: boolean;
+  status?: string;
+  initial_status?: string;
 }
 
 // Backwards compatibility aliases
@@ -473,7 +481,7 @@ export interface OrderRecord {
   discountPercent: number;
   discountAmount: number;
   total: number;
-  paymentMethod: "cash" | "card" | "raast" | "split";
+  paymentMethod: "cash" | "card" | "raast" | "split" | "voided" | string;
   cashierName: string;
   timestamp: string;
   created_at?: string;
@@ -492,6 +500,9 @@ export interface OrderRecord {
   shift_id?: number | string | null;
   isExpired?: boolean;
   is_expired?: boolean;
+  void_reason?: string;
+  voided_at?: string;
+  kitchenStatus?: string;
 }
 
 export interface BillingInvoice {
